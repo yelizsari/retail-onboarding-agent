@@ -43,3 +43,14 @@ def test_save_decisions_rejects_invented_field(fixture_path, tmp_path):
         asyncio.run(mcp_server.server.call_tool("save_decisions", {
             "path": str(fixture_path), "mapping_path": m, "decisions": {"Kasiyer": "cashier"},
         }))  # fmt: skip
+
+
+def test_outputs_default_next_to_data_file(fixture_path, tmp_path):
+    import shutil
+
+    data = tmp_path / "acme.csv"
+    shutil.copy(fixture_path, data)
+    _call("propose_mapping", {"path": str(data)})
+    assert (tmp_path / "mapping.yaml").exists()
+    rep = _call("generate_report", {"path": str(data)})
+    assert rep["report"].startswith(str(tmp_path / "out"))

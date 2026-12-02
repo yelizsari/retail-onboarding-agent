@@ -40,6 +40,13 @@ def _load(path: str) -> tuple[Any, dict[str, Any]]:
     return raw, profile_dataframe(raw, source=p.name)
 
 
+def _mapping(path: str, mapping_path: str | None) -> Path:
+    """Default: mapping.yaml next to the data file (the server's cwd is arbitrary)."""
+    if mapping_path:
+        return Path(mapping_path).expanduser().resolve()
+    return Path(path).expanduser().resolve().parent / "mapping.yaml"
+
+
 @server.tool()
 def profile_file(path: str) -> dict[str, Any]:
     """Profile a CSV/Excel file: inferred type, null rate, unique count, min/max,
@@ -52,7 +59,7 @@ def propose_mapping(
     path: str,
     backend: str = "heuristic",
     threshold: float = DEFAULT_THRESHOLD,
-    mapping_path: str = "mapping.yaml",
+    mapping_path: str | None = None,
 ) -> dict[str, Any]:
     """Propose raw column -> canonical field mappings and save them to mapping.yaml.
     Mappings at or above `threshold` are accepted; the rest are returned in
@@ -61,9 +68,12 @@ def propose_mapping(
     hybrid-anthropic."""
     _, profile = _load(path)
     proposal = None
-    if load_mapping(profile["signature"], Path(mapping_path)) is None:
+    if load_mapping(profile["signature"], _mapping(path, mapping_path)) is None:
         proposal = _propose(profile, backend=backend, threshold=threshold)
-    final = review(proposal, profile, mapping_path, threshold, auto_yes=True, say=lambda s: None)
+    final = review(
+        proposal, profile, _mapping(path, mapping_path), threshold, auto_yes=True,
+        say=lambda s: None,
+    )  # fmt: skip
     cols = {c["name"]: c for c in profile["columns"]}
     return {
         "signature": final.signature,
@@ -85,22 +95,22 @@ def propose_mapping(
 
 @server.tool()
 def save_decisions(
-    path: str, decisions: dict[str, str | None], mapping_path: str = "mapping.yaml"
+    path: str, decisions: dict[str, str | None], mapping_path: str | None = None
 ) -> dict[str, Any]:
     """Record the user's decisions: {raw_column: canonical_field or null (unmapped)}.
     Only call this with answers the user actually gave."""
     _, profile = _load(path)
-    final = apply_decisions(profile["signature"], decisions, mapping_path)
+    final = apply_decisions(profile["signature"], decisions, _mapping(path, mapping_path))
     return {"accepted": final.applied(), "still_pending": final.pending()}
 
 
 @server.tool()
 def validate_dataset(
-    path: str, mapping_path: str = "mapping.yaml", stores_path: str | None = None
+    path: str, mapping_path: str | None = None, stores_path: str | None = None
 ) -> dict[str, Any]:
     """Run the data-quality rules on the mapped data and return the findings."""
     raw, profile = _load(path)
-    final = load_mapping(profile["signature"], Path(mapping_path))
+    final = load_mapping(profile["signature"], _mapping(path, mapping_path))
     if final is None:
         raise ValueError("no mapping saved for this file; call propose_mapping first")
     _, report = _validate(raw, final, profile, load_store_ids(stores_path))
@@ -110,18 +120,21 @@ def validate_dataset(
 @server.tool()
 def generate_report(
     path: str,
-    mapping_path: str = "mapping.yaml",
-    out_dir: str = "out",
+    mapping_path: str | None = None,
+    out_dir: str | None = None,
     stores_path: str | None = None,
 ) -> dict[str, Any]:
     """Write the cleaned parquet and the Markdown onboarding report; returns their
     paths and the report text."""
     raw, profile = _load(path)
-    final = load_mapping(profile["signature"], Path(mapping_path))
+    final = load_mapping(profile["signature"], _mapping(path, mapping_path))
     if final is None:
         raise ValueError("no mapping saved for this file; call propose_mapping first")
     canonical, report = _validate(raw, final, profile, load_store_ids(stores_path))
-    outputs = write_outputs(canonical, final, profile, report, out_dir, backend="saved mapping")
+    out = (
+        Path(out_dir).expanduser() if out_dir else Path(path).expanduser().resolve().parent / "out"
+    )
+    outputs = write_outputs(canonical, final, profile, report, out, backend="saved mapping")
     return {
         "parquet": str(outputs["parquet"].resolve()),
         "report": str(outputs["report"].resolve()),
