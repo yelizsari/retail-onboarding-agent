@@ -18,6 +18,7 @@ def test_chat_review_flow(fixture_path, tmp_path):
     proposed = _call("propose_mapping", {"path": str(fixture_path), "mapping_path": m})
     review = {r["raw_column"]: r for r in proposed["needs_review"]}
     assert "Urun Tanimi" in review and review["Urun Tanimi"]["samples"]
+    assert len(proposed["canonical_fields"]) == 12  # the model sees the only valid targets
 
     saved = _call("save_decisions", {
         "path": str(fixture_path), "mapping_path": m,
@@ -38,11 +39,15 @@ def test_chat_review_flow(fixture_path, tmp_path):
 def test_save_decisions_rejects_invented_field(fixture_path, tmp_path):
     m = str(tmp_path / "mapping.yaml")
     _call("propose_mapping", {"path": str(fixture_path), "mapping_path": m})
-    # in-process the error propagates; over stdio the client receives an isError result
-    with pytest.raises(Exception, match="Error executing tool save_decisions"):
+    # The message must reach the model: an unexpected exception would arrive as a bare
+    # "Error executing tool save_decisions" and leave it guessing.
+    from mcp.server.mcpserver.exceptions import ToolError, UnexpectedToolError
+
+    with pytest.raises(ToolError, match="'cashier' is not a canonical field; allowed: .*sku") as e:
         asyncio.run(mcp_server.server.call_tool("save_decisions", {
             "path": str(fixture_path), "mapping_path": m, "decisions": {"Kasiyer": "cashier"},
         }))  # fmt: skip
+    assert not isinstance(e.value, UnexpectedToolError)
 
 
 def test_outputs_default_next_to_data_file(fixture_path, tmp_path):

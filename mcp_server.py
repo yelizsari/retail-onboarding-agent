@@ -11,17 +11,22 @@ Run:  python mcp_server.py      (stdio transport)
 
 from __future__ import annotations
 
+import functools
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 
+from agent.map_columns import MappingError
 from agent.map_columns import propose_mapping as _propose
 from agent.pipeline import load_store_ids
 from agent.pipeline import validate_dataset as _validate
 from agent.profile import profile_dataframe, read_table
 from agent.report import write_outputs
 from agent.review import DEFAULT_THRESHOLD, apply_decisions, load_mapping, review
+from agent.schema import default_schema
 
 server = MCPServer(
     name="retail-onboarding",
@@ -32,6 +37,27 @@ server = MCPServer(
         "columns yourself."
     ),
 )
+
+
+def _expected(fn: Callable[..., Any]) -> Callable[..., Any]:
+    """Turn anticipated failures into ToolError, so the model reads the message.
+
+    The mcp SDK treats any other exception as a crash and hides its text from the
+    client, which left Claude guessing why a call failed.
+    """
+
+    @functools.wraps(fn)
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
+        try:
+            return fn(*args, **kwargs)
+        except (ValueError, FileNotFoundError, MappingError) as exc:
+            raise ToolError(str(exc)) from exc
+
+    return wrapper
+
+
+def _canonical_fields() -> dict[str, str]:
+    return {n: f.description for n, f in default_schema().fields.items()}
 
 
 def _load(path: str) -> tuple[Any, dict[str, Any]]:
@@ -48,6 +74,7 @@ def _mapping(path: str, mapping_path: str | None) -> Path:
 
 
 @server.tool()
+@_expected
 def profile_file(path: str) -> dict[str, Any]:
     """Profile a CSV/Excel file: inferred type, null rate, unique count, min/max,
     sample values and date/number format per column."""
@@ -55,6 +82,7 @@ def profile_file(path: str) -> dict[str, Any]:
 
 
 @server.tool()
+@_expected
 def propose_mapping(
     path: str,
     backend: str = "heuristic",
@@ -79,6 +107,7 @@ def propose_mapping(
         "signature": final.signature,
         "reused_saved_mapping": final.reused,
         "accepted": final.applied(),
+        "canonical_fields": _canonical_fields(),
         "needs_review": [
             {
                 "raw_column": c,
@@ -94,17 +123,21 @@ def propose_mapping(
 
 
 @server.tool()
+@_expected
 def save_decisions(
     path: str, decisions: dict[str, str | None], mapping_path: str | None = None
 ) -> dict[str, Any]:
     """Record the user's decisions: {raw_column: canonical_field or null (unmapped)}.
-    Only call this with answers the user actually gave."""
+    canonical_field must be one of the 12 names in propose_mapping's
+    `canonical_fields`; there is no other target. Only call this with answers the
+    user actually gave."""
     _, profile = _load(path)
     final = apply_decisions(profile["signature"], decisions, _mapping(path, mapping_path))
     return {"accepted": final.applied(), "still_pending": final.pending()}
 
 
 @server.tool()
+@_expected
 def validate_dataset(
     path: str, mapping_path: str | None = None, stores_path: str | None = None
 ) -> dict[str, Any]:
@@ -118,6 +151,7 @@ def validate_dataset(
 
 
 @server.tool()
+@_expected
 def generate_report(
     path: str,
     mapping_path: str | None = None,
