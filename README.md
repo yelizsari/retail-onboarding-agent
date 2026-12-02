@@ -41,7 +41,7 @@ Useful flags:
 
 | Flag | What it does |
 |---|---|
-| `--backend heuristic \| claude-code \| anthropic` | Who proposes the mapping. Default `heuristic`. |
+| `--backend heuristic \| claude-code \| anthropic \| hybrid-claude-code \| hybrid-anthropic` | Who proposes the mapping. Default `heuristic`. |
 | `--threshold 0.8` | Confidence below this goes to a human. |
 | `--stores stores.csv` | Store master, used by the `unknown_store_id` rule. |
 | `--date-min`, `--date-max` | Expected date range. |
@@ -101,7 +101,8 @@ is needed: the chat is the review screen.
 | Backend | Needs | Notes |
 |---|---|---|
 | `heuristic` | nothing | Header synonyms (EN + TR), abbreviation matching (`mgz` → `magaza`, `qty` → `quantity`), Turkish diacritics and camelCase normalisation, weighted by type fit and cardinality. Deterministic. Used in CI and as the eval baseline. |
-| `claude-code` | a logged-in `claude` CLI | Runs `claude -p` with tools disabled, so it uses your Claude subscription. No API key. |
+| `claude-code` | a logged-in `claude` CLI | Runs `claude -p` with tools disabled and the model pinned to `claude-opus-5-5`, so it uses your Claude subscription. No API key. |
+| `hybrid-claude-code`, `hybrid-anthropic` | as above | The heuristic decides the columns it is confident about; the LLM is asked only about the rest, with the fields already used marked unavailable. No LLM call when the heuristic is sure of everything. |
 | `anthropic` | Anthropic API credentials | Messages API (`claude-opus-5-5`, effort `low`), with the server-side refusal fallback enabled. |
 
 All LLM output is validated with **pydantic**. A valid answer must meet four
@@ -159,6 +160,42 @@ that cannot be parsed become null and are counted.
 
 ## Evaluation
 
+Two evaluations, both in `--yes` mode with a fresh `mapping.yaml` per file, so every
+number is what the agent does with no human involved. Columns that should stay
+unmapped count too: for example UCI's `Price` is a selling price, and the correct
+answer for it is "no field".
+
+### 1. Blind eval: original headers
+
+[`eval/blind_eval.py`](eval/blind_eval.py) uses two public datasets **as published**,
+with store attributes joined on as a retailer export often does. Nothing is renamed,
+so the headers were chosen by the data publishers, not by the author. Only 22-30% of
+them appear in the schema's synonym list.
+
+- Rossmann Store Sales: 18 columns.
+- Corporación Favorita Store Sales: 10 columns.
+
+The ground truth was written from each dataset's documentation and committed
+([`30aeb95`](https://github.com/yelizsari/retail-onboarding-agent/commit/30aeb95)) before the first run. Where the documentation
+leaves two answers defensible (is Rossmann's `Sales` turnover gross or net?), both
+are accepted.
+
+| Backend | Columns | Auto-accepted | Auto correct | Silent errors | To human | Top suggestion correct |
+|---|---|---|---|---|---|---|
+| `heuristic` | 28 | 24 | 23 | **1** | 4 (14%) | 25 (89%) |
+| `claude-code` | 28 | 24 | 24 | 0 | 4 (14%) | 28 (100%) |
+| `hybrid-claude-code` | 28 | 28 | 27 | **1** | 0 (0%) | 27 (96%) |
+
+The one silent error is the instructive result. The heuristic mapped Rossmann's
+`Sales` (daily turnover in money) to `qty` with score 1.00. Why: `sales` is in the
+`qty` synonym list, added because Kaggle's *Store Item Demand* data uses `sales` for
+units. The hybrid trusts confident heuristic decisions, so it inherited the error.
+Only the pure LLM read the values and got it right. A synonym list that helps on one
+retailer is exactly what misleads on the next, which is why the default for a new
+layout should be an LLM proposal plus human review, not the lookup.
+
+### 2. Mangled eval: three sources, five seeds each
+
 [`eval/mangle.py`](eval/mangle.py) turns a clean dataset into a realistic retailer
 export, reproducibly from a seed. It does six things:
 
@@ -170,68 +207,70 @@ export, reproducibly from a seed. It does six things:
 - adds 2-3 irrelevant columns (cashier, till number, notes, export timestamp, ...);
 - shuffles the column order.
 
-[`eval/run_eval.py`](eval/run_eval.py) mangles each dataset with seeds 0-4, runs the
-whole pipeline in `--yes` mode with a fresh `mapping.yaml`, and compares every column
-against the ground truth. Columns that should stay unmapped count too: for example
-UCI's `Price` is a selling price, and the correct answer for it is "no field".
+[`eval/run_eval.py`](eval/run_eval.py) applies this to UCI Online Retail II, Kaggle
+Store Item Demand and the churn simulator (20,000-row samples, seeds 0-4), giving 15
+files and 170 columns. All backends see the same files.
 
-Results at threshold 0.8 on 20,000-row samples. The same 15 mangled files go to both
-backends.
+| Backend | Auto-accepted | Auto correct | Silent errors | To human | Top suggestion correct | LLM calls |
+|---|---|---|---|---|---|---|
+| `heuristic` | 113 | 113 | 0 | 57 (33.5%) | 155 (91.2%) | 0 |
+| `claude-code` | 143 | 143 | 0 | 27 (15.9%) | 169 (99.4%) | 15 |
+| `hybrid-claude-code` | 167 | 167 | 0 | 3 (1.8%) | 170 (100%) | 15 |
 
-**`heuristic`** (no LLM):
+Per-dataset tables are in `eval/results/*_t0.8.md`.
 
-| Dataset | Runs | Columns | Auto-accepted | Auto correct | Silent errors | To human | Top suggestion correct |
-|---|---|---|---|---|---|---|---|
-| UCI Online Retail II | 5 | 53 | 33 | 33 (100.0%) | 0 | 20 (37.7%) | 43 (81.1%) |
-| Kaggle Store Item Demand | 5 | 33 | 24 | 24 (100.0%) | 0 | 9 (27.3%) | 33 (100.0%) |
-| Churn simulator | 5 | 84 | 56 | 56 (100.0%) | 0 | 28 (33.3%) | 79 (94.0%) |
-| **All** | 15 | 170 | 113 | 113 (100.0%) | 0 | 57 (33.5%) | 155 (91.2%) |
+- The heuristic's 15 wrong suggestions (`CustomerID` → `store_id`, `Price` →
+  `unit_cost`, order, till and employee ids → `sku`) all scored below 0.8 and went to
+  a human.
+- What the LLM still sent to a person were genuinely ambiguous columns: `Country`,
+  `Channel`, `CampaignDiscountRate` (correctly "no field", but plausible store or
+  promo proxies) and store codes such as `SubeKod`.
+- This eval is easier than the blind one: 64% of the renamed headers for mapped
+  columns are in the synonym list, because the author wrote both.
 
-**`claude-code`** (the local `claude` CLI with its default model, one call per file):
+### Choosing the threshold
 
-| Dataset | Runs | Columns | Auto-accepted | Auto correct | Silent errors | To human | Top suggestion correct |
-|---|---|---|---|---|---|---|---|
-| UCI Online Retail II | 5 | 53 | 43 | 43 (100.0%) | 0 | 10 (18.9%) | 53 (100.0%) |
-| Kaggle Store Item Demand | 5 | 33 | 33 | 33 (100.0%) | 0 | 0 (0.0%) | 33 (100.0%) |
-| Churn simulator | 5 | 84 | 68 | 68 (100.0%) | 0 | 16 (19.0%) | 84 (100.0%) |
-| **All** | 15 | 170 | 144 | 144 (100.0%) | 0 | 26 (15.3%) | 170 (100.0%) |
+[`eval/threshold_sweep.py`](eval/threshold_sweep.py) re-applies "accept if
+score ≥ threshold" to the mangled-eval results at thresholds 0.50-0.95. It makes no
+new model calls.
 
-How to read the tables:
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/threshold_sweep_dark.png">
+  <img alt="Silent errors and share of columns sent to a human, by confidence threshold, for the heuristic, claude-code and hybrid backends" src="docs/threshold_sweep_light.png">
+</picture>
 
-- **Auto correct**: the agent decided alone, and was right. Neither backend made a
-  *silent error* (auto-accepted but wrong), which is the costly case because nobody
-  looks at them.
-- **To human**: the price of that precision.
-  - The heuristic sent a third of the columns to a reviewer. Of those, 15 had a wrong
-    top suggestion (`CustomerID` → `store_id`, `Price` → `unit_cost`, order, till and
-    employee ids → `sku`). The threshold caught all of them.
-  - The LLM halved the human share to 15.3%, and its top suggestion was right for all
-    170 columns. What it still sent to a person were genuinely ambiguous columns:
-    `Country`, `Channel` and `CampaignDiscountRate` (all correctly "no field", but
-    plausible store or promo proxies), and store codes such as `SubeKod` / `Magaza`.
-    Each call took 6-15 s.
+- The heuristic needs a threshold of at least 0.65 to stop silent errors.
+- The LLM scores never produced one on these files at any threshold.
+- Above 0.85 the LLM's human share rises faster than the heuristic's, because its
+  scores cluster around 0.85-0.95, while the heuristic gives exact header matches 1.00.
+- The hybrid curve is approximate: its LLM was only asked about columns below 0.8.
 
-Caveats, stated plainly:
+The table is in `eval/results/threshold_sweep.md`. The blind eval is the reminder
+that a low silent-error count on familiar headers is not a guarantee.
 
-- **The header variants in `mangle.py` were written by the author.** 64% of the
-  renamed headers for mapped columns appear in the schema's synonym list after
-  normalisation. The numbers therefore measure matching on realistic but *familiar*
-  headers. They are not a blind test.
-- **The LLM model is not pinned.** The `claude-code` run used whatever model the
-  CLI defaulted to on 2026-12-03, so a rerun can differ.
-- **Small sample.** 15 files and 170 columns. A 0% silent-error rate means "none
-  seen in 170", not "never".
+### Caveats
 
-Raw results per column are in `eval/results/heuristic_t0.8.json` and
-`eval/results/claude-code_t0.8.json`.
+- **Small samples.** 28 blind columns and 170 mangled columns. "0 silent errors"
+  means none seen, not never.
+- **The model is pinned** to `claude-opus-5-5` via the CLI. In the mangled runs the
+  CLI's usage report also listed `claude-haiku-5-5` for a small call of its own; the
+  mapping itself is requested from Opus.
+- **LLM output is not deterministic.** A rerun can move a column across the
+  threshold.
+
+### Reproduce
 
 ```bash
-# put the raw files in eval/data/ (not committed):
-#   online_retail_II.xlsx   https://archive.ics.uci.edu/dataset/502/online+retail+ii
-#   train.csv               https://www.kaggle.com/competitions/demand-forecasting-kernels-only/data
-#   transactions.parquet    from the retail-churn-model simulator (or set CHURN_TRANSACTIONS)
-python eval/run_eval.py --backend heuristic --seeds 5
-python eval/run_eval.py --backend claude-code --seeds 5
+pip install -e ".[dev,eval]"
+# raw files go in eval/data/ (not committed):
+#   online_retail_II.xlsx            https://archive.ics.uci.edu/dataset/502/online+retail+ii
+#   train.csv                        https://www.kaggle.com/competitions/demand-forecasting-kernels-only/data
+#   transactions.parquet             retail-churn-model simulator (or set CHURN_TRANSACTIONS)
+#   blind/rossmann/{train,store}.csv https://www.kaggle.com/competitions/rossmann-store-sales/data
+#   blind/favorita/{train,stores}.csv https://www.kaggle.com/competitions/store-sales-time-series-forecasting/data
+python eval/run_eval.py   --backend heuristic --seeds 5      # also: claude-code, hybrid-claude-code
+python eval/blind_eval.py --backend heuristic                # also: claude-code, hybrid-claude-code
+python eval/threshold_sweep.py
 ```
 
 ## Example report
@@ -304,7 +343,8 @@ agent/
   report.py             markdown report + parquet
   pipeline.py, cli.py   orchestration and the `onboard` command
 mcp_server.py           MCP server
-eval/                   mangle.py, datasets.py, run_eval.py, results/
+eval/                   mangle.py, run_eval.py, blind_eval.py, threshold_sweep.py, results/
+docs/                   threshold-sweep charts (light and dark)
 tests/                  pytest; the LLM is replaced by a fake client, no API key needed
 ```
 
@@ -315,7 +355,8 @@ CI (GitHub Actions) runs `ruff check`, `ruff format --check` and `pytest` on Pyt
 
 - **UCI Online Retail II**: Chen, D. (2019). UCI Machine Learning Repository.
   https://doi.org/10.24432/C5CG6D (CC BY 4.0). The 2010-2011 sheet is used.
-- **Kaggle Store Item Demand Forecasting Challenge**: competition data. Download it
+- **Kaggle** (Store Item Demand Forecasting, Rossmann Store Sales, Store Sales -
+  Time Series Forecasting / Corporación Favorita): competition data. Download it
   yourself under Kaggle's terms; it is not redistributed here.
 - **Churn simulator**: synthetic multi-brand fashion transactions from the author's
   retail-churn-model project. Brand names are fictional.

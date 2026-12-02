@@ -94,8 +94,9 @@ def plot(data: dict[str, list[dict]], mode: str) -> Path:
             ys = [f(r[key]) for r in rows]
             ax.plot(xs, ys, color=th["series"][i], lw=2, marker=MARKERS[i], ms=6,
                     mec=th["surface"], mew=1.5, label=label)  # fmt: skip
-            ax.annotate(label, (xs[-1], ys[-1]), xytext=(6, 0), textcoords="offset points",
-                        va="center", color=th["text"], fontsize=9)  # fmt: skip
+            if key == "human_share":  # lines overlap at 0 on the left panel
+                ax.annotate(label, (xs[-1], ys[-1]), xytext=(6, 0), textcoords="offset points",
+                            va="center", color=th["text"], fontsize=9)  # fmt: skip
         ax.axvline(0.8, color=th["muted"], lw=1, ls=(0, (3, 3)))
         ax.text(0.8, 1.02, "default 0.8", transform=ax.get_xaxis_transform(),
                 ha="center", color=th["muted"], fontsize=8)  # fmt: skip
@@ -109,10 +110,17 @@ def plot(data: dict[str, list[dict]], mode: str) -> Path:
         ax.spines["bottom"].set_color(th["grid"])
         ax.set_xlim(0.48, 1.0)
     axes[0].yaxis.get_major_locator().set_params(integer=True)
-    leg = axes[1].legend(frameon=False, loc="upper left", fontsize=9)
+    flat = [lbl for lbl, rows in data.items() if all(r["silent_errors"] == 0 for r in rows)]
+    if flat:
+        axes[0].text(0.98, 0.1, f"{' and '.join(flat)}:\n0 at every threshold",
+                     transform=axes[0].transAxes, ha="right", color=th["muted"],
+                     fontsize=9)  # fmt: skip
+    handles, names = axes[1].get_legend_handles_labels()
+    leg = fig.legend(handles, names, frameon=False, loc="upper center", ncol=len(names),
+                     fontsize=9, bbox_to_anchor=(0.5, 1.0))  # fmt: skip
     for t in leg.get_texts():
         t.set_color(th["text"])
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
     DOCS.mkdir(exist_ok=True)
     out = DOCS / f"threshold_sweep_{mode}.png"
     fig.savefig(out, facecolor=th["surface"])

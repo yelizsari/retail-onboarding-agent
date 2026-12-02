@@ -1,0 +1,328 @@
+[
+ {
+  "dataset": "rossmann",
+  "columns": [
+   {
+    "column": "Store",
+    "truth": [
+     "store_id"
+    ],
+    "suggested": "store_id",
+    "confidence": 0.9,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "DayOfWeek",
+    "truth": [
+     null
+    ],
+    "suggested": null,
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "Date",
+    "truth": [
+     "date"
+    ],
+    "suggested": "date",
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "Sales",
+    "truth": [
+     "gross_amount",
+     "net_amount"
+    ],
+    "suggested": "qty",
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": false,
+    "suggestion_correct": false
+   },
+   {
+    "column": "Customers",
+    "truth": [
+     null
+    ],
+    "suggested": null,
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "Open",
+    "truth": [
+     null
+    ],
+    "suggested": null,
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "Promo",
+    "truth": [
+     "promo_flag"
+    ],
+    "suggested": "promo_flag",
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "StateHoliday",
+    "truth": [
+     null
+    ],
+    "suggested": null,
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "SchoolHoliday",
+    "truth": [
+     null
+    ],
+    "suggested": null,
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "StoreType",
+    "truth": [
+     null
+    ],
+    "suggested": null,
+    "confidence": 0.9,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "Assortment",
+    "truth": [
+     null
+    ],
+    "suggested": null,
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "CompetitionDistance",
+    "truth": [
+     null
+    ],
+    "suggested": null,
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "CompetitionOpenSinceMonth",
+    "truth": [
+     null
+    ],
+    "suggested": null,
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "CompetitionOpenSinceYear",
+    "truth": [
+     null
+    ],
+    "suggested": null,
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "Promo2",
+    "truth": [
+     null
+    ],
+    "suggested": null,
+    "confidence": 0.85,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "Promo2SinceWeek",
+    "truth": [
+     null
+    ],
+    "suggested": null,
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "Promo2SinceYear",
+    "truth": [
+     null
+    ],
+    "suggested": null,
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "PromoInterval",
+    "truth": [
+     null
+    ],
+    "suggested": null,
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   }
+  ],
+  "model": "claude-opus-5-5",
+  "llm_calls": 1,
+  "synonym_overlap": 0.222
+ },
+ {
+  "dataset": "favorita",
+  "columns": [
+   {
+    "column": "id",
+    "truth": [
+     null
+    ],
+    "suggested": null,
+    "confidence": 0.9,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "date",
+    "truth": [
+     "date"
+    ],
+    "suggested": "date",
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "store_nbr",
+    "truth": [
+     "store_id"
+    ],
+    "suggested": "store_id",
+    "confidence": 0.95,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "family",
+    "truth": [
+     "category"
+    ],
+    "suggested": "category",
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "sales",
+    "truth": [
+     "qty"
+    ],
+    "suggested": "qty",
+    "confidence": 0.85,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "onpromotion",
+    "truth": [
+     null,
+     "promo_flag"
+    ],
+    "suggested": null,
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "city",
+    "truth": [
+     null
+    ],
+    "suggested": null,
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "state",
+    "truth": [
+     null
+    ],
+    "suggested": null,
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "type",
+    "truth": [
+     null
+    ],
+    "suggested": null,
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   },
+   {
+    "column": "cluster",
+    "truth": [
+     null
+    ],
+    "suggested": null,
+    "confidence": 1.0,
+    "status": "auto",
+    "auto_correct": true,
+    "suggestion_correct": true
+   }
+  ],
+  "model": "claude-opus-5-5",
+  "llm_calls": 1,
+  "synonym_overlap": 0.3
+ }
+]
