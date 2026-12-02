@@ -1,0 +1,45 @@
+import asyncio
+import json
+
+import pytest
+
+pytest.importorskip("mcp")
+import mcp_server  # noqa: E402
+
+
+def _call(name, args):
+    res = asyncio.run(mcp_server.server.call_tool(name, args))
+    assert not res.is_error, res.content
+    return json.loads(res.content[0].text)
+
+
+def test_chat_review_flow(fixture_path, tmp_path):
+    m = str(tmp_path / "mapping.yaml")
+    proposed = _call("propose_mapping", {"path": str(fixture_path), "mapping_path": m})
+    review = {r["raw_column"]: r for r in proposed["needs_review"]}
+    assert "Urun Tanimi" in review and review["Urun Tanimi"]["samples"]
+
+    saved = _call("save_decisions", {
+        "path": str(fixture_path), "mapping_path": m,
+        "decisions": {"Urun Tanimi": "product_name"},
+    })  # fmt: skip
+    assert saved["still_pending"] == []
+    assert saved["accepted"]["Urun Tanimi"] == "product_name"
+
+    found = _call("validate_dataset", {"path": str(fixture_path), "mapping_path": m})
+    assert {f["rule"] for f in found["findings"]} >= {"duplicate_key", "net_exceeds_gross"}
+
+    rep = _call("generate_report", {
+        "path": str(fixture_path), "mapping_path": m, "out_dir": str(tmp_path / "out"),
+    })  # fmt: skip
+    assert "approved by reviewer" in rep["markdown"]
+
+
+def test_save_decisions_rejects_invented_field(fixture_path, tmp_path):
+    m = str(tmp_path / "mapping.yaml")
+    _call("propose_mapping", {"path": str(fixture_path), "mapping_path": m})
+    # in-process the error propagates; over stdio the client receives an isError result
+    with pytest.raises(Exception, match="Error executing tool save_decisions"):
+        asyncio.run(mcp_server.server.call_tool("save_decisions", {
+            "path": str(fixture_path), "mapping_path": m, "decisions": {"Kasiyer": "cashier"},
+        }))  # fmt: skip

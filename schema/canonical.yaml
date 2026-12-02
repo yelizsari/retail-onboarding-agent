@@ -1,0 +1,130 @@
+# Canonical retail schema
+# -----------------------
+# The single target every retailer file is mapped onto. One row = sales of one SKU
+# in one store on one day (or one transaction line, aggregated to that grain later).
+#
+# Rules for this file:
+#   - At most 12 fields. Adding a field is a product decision, not an onboarding one.
+#   - `synonyms` are hints for the mapper, not an exhaustive lookup table. They are
+#     lower-case; matching is case/whitespace/punctuation-insensitive.
+#   - A raw column may map to nothing (`null`). The mapper is never allowed to invent
+#     a field name that is not listed here.
+
+version: 1
+
+dataset:
+  grain: "one row per sku x store_id x date"
+  primary_key: [sku, store_id, date]
+
+fields:
+  sku:
+    type: string
+    required: true
+    format: "free-form identifier; keep leading zeros, never cast to number"
+    description: "Retailer's product identifier at the sellable-item level (barcode, item code, stock code)."
+    synonyms:
+      en: [sku, item, item_id, item_code, product_id, product_code, stock_code, stockcode, article, article_no, barcode, ean, upc]
+      tr: [urun_kodu, ürün kodu, stok_kodu, stok kodu, malzeme_kodu, barkod, urun_no, artikel, madde_kodu]
+
+  product_name:
+    type: string
+    required: false
+    format: "free text"
+    description: "Human-readable product name or description."
+    synonyms:
+      en: [product_name, product, item_name, description, item_description, product_description, title]
+      tr: [urun_adi, ürün adı, urun_aciklama, ürün açıklaması, malzeme_adi, stok_adi, aciklama]
+
+  category:
+    type: string
+    required: false
+    format: "free text; lowest category level the retailer provides"
+    description: "Product category / merchandise group used for assortment and planning."
+    synonyms:
+      en: [category, category_name, product_category, department, dept, class, product_group, merch_group, family]
+      tr: [kategori, kategori_adi, urun_grubu, ürün grubu, mal_grubu, reyon, departman, sinif, aile]
+
+  store_id:
+    type: string
+    required: true
+    format: "identifier; numeric-looking ids are still strings"
+    description: "Identifier of the selling location (physical store, warehouse or online channel)."
+    synonyms:
+      en: [store_id, store, store_no, store_code, shop_id, location_id, location, site, branch_id, outlet]
+      tr: [magaza_id, mağaza, magaza, magaza_kodu, mağaza kodu, magaza_no, sube, şube, sube_kodu, lokasyon]
+
+  store_name:
+    type: string
+    required: false
+    format: "free text"
+    description: "Human-readable store name."
+    synonyms:
+      en: [store_name, shop_name, location_name, branch_name, outlet_name]
+      tr: [magaza_adi, mağaza adı, sube_adi, şube adı, lokasyon_adi]
+
+  date:
+    type: date
+    required: true
+    format: "calendar date; accepted inputs include YYYY-MM-DD, DD.MM.YYYY, DD/MM/YYYY, MM/DD/YYYY, YYYYMMDD and datetimes (time part is dropped)"
+    description: "Business date of the sale or return."
+    synonyms:
+      en: [date, sales_date, sale_date, transaction_date, txn_date, order_date, invoice_date, invoicedate, day, business_date]
+      tr: [tarih, satis_tarihi, satış tarihi, islem_tarihi, işlem tarihi, fatura_tarihi, siparis_tarihi, gun]
+
+  qty:
+    type: number
+    required: true
+    unit: "sellable units (pieces); may be fractional for weighed goods"
+    format: "decimal; '.' or ',' as decimal separator"
+    description: "Units sold. Returns are expressed with return_flag, not by sign, after cleaning."
+    synonyms:
+      en: [qty, quantity, units, unit_sales, units_sold, qty_sold, sales_qty, sold_qty, volume, pcs, sales]
+      tr: [adet, miktar, satis_adedi, satış adedi, satis_miktari, satilan_adet, adet_satis]
+
+  gross_amount:
+    type: number
+    required: false
+    unit: "retailer's local currency, tax-inclusive, before discounts"
+    format: "decimal; '.' or ',' as decimal separator; currency symbols stripped"
+    description: "Line revenue before discounts (list price x qty)."
+    synonyms:
+      en: [gross_amount, gross_sales, gross_revenue, gross, sales_amount, sales_value, revenue, turnover, line_total, amount]
+      tr: [brut_tutar, brüt tutar, brut_satis, satis_tutari, satış tutarı, ciro, toplam_tutar, tutar]
+
+  net_amount:
+    type: number
+    required: false
+    unit: "retailer's local currency, after discounts, tax-inclusive"
+    format: "decimal; '.' or ',' as decimal separator; currency symbols stripped"
+    description: "Line revenue actually paid after all discounts. Must not exceed gross_amount."
+    synonyms:
+      en: [net_amount, net_sales, net_revenue, net, paid_amount, net_value]
+      tr: [net_tutar, nettutar, net_satis, net satış, net_ciro, odenen_tutar, ödenen tutar]
+
+  unit_cost:
+    type: number
+    required: false
+    unit: "retailer's local currency per unit"
+    format: "decimal; '.' or ',' as decimal separator"
+    description: "Purchase / cost-of-goods per unit. NOT the selling price; a selling unit price has no canonical field."
+    synonyms:
+      en: [unit_cost, cost, cogs, cost_price, purchase_price, avg_cost, landed_cost]
+      tr: [birim_maliyet, maliyet, alis_fiyati, alış fiyatı, smm, ortalama_maliyet]
+
+  promo_flag:
+    type: boolean
+    required: false
+    format: "truthy: 1, true, y, yes, e, evet, x ; falsy: 0, false, n, no, h, hayir, hayır, empty"
+    description: "Whether the line was sold under a promotion or markdown."
+    synonyms:
+      en: [promo_flag, promo, promotion, on_promo, is_promo, promoted, discount_flag, markdown]
+      tr: [kampanya, kampanyali, kampanyalı, promosyon, indirimli, indirim_var, kampanya_flag]
+
+  return_flag:
+    type: boolean
+    required: false
+    format: "same truthy/falsy vocabulary as promo_flag"
+    description: "Whether the line is a customer return rather than a sale."
+    synonyms:
+      en: [return_flag, return, is_return, returned, is_returned, refund, return_ind]
+      tr: [iade, iade_flag, iade_mi, iade_edildi, iadeli]

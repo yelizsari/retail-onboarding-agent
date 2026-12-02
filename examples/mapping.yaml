@@ -1,0 +1,74 @@
+# Reviewed column mappings, keyed by header signature. Safe to edit by hand.
+version: 1
+layouts:
+  d5f29d56c9ab:
+    source: uci_retail_export.csv
+    threshold: 0.8
+    updated: '2026-12-02T19:44:49+00:00'
+    columns:
+      QTY:
+        target: qty
+        confidence: 1.0
+        reason: header 'QTY' ~ 'qty' (1.00), type integer fits number
+        status: auto
+        suggested: qty
+      Country:
+        target: null
+        confidence: 1.0
+        reason: no canonical field matches header and type
+        status: auto
+        suggested: null
+      Product Code:
+        target: sku
+        confidence: 1.0
+        reason: header 'Product Code' ~ 'product_code' (1.00), type string fits string
+        status: auto
+        suggested: sku
+      Bölge:
+        target: null
+        confidence: 1.0
+        reason: no canonical field matches header and type
+        status: auto
+        suggested: null
+      CustomerID:
+        target: store_id
+        confidence: 0.546
+        reason: header 'CustomerID' ~ 'store_id' (0.47), type integer fits string
+        status: pending
+        suggested: store_id
+      Price:
+        target: unit_cost
+        confidence: 0.606
+        reason: header 'Price' ~ 'cost_price' (0.47), type number fits number
+        status: pending
+        suggested: unit_cost
+      Invoice:
+        target: null
+        confidence: 1.0
+        reason: no canonical field matches header and type
+        status: auto
+        suggested: null
+      Notlar:
+        target: null
+        confidence: 1.0
+        reason: no canonical field matches header and type
+        status: auto
+        suggested: null
+      Item Desc:
+        target: product_name
+        confidence: 0.909
+        reason: header 'Item Desc' ~ 'item_description' (0.88), type string fits string
+        status: auto
+        suggested: product_name
+      Fatura_No:
+        target: null
+        confidence: 0.454
+        reason: best candidate scored 0.55 or its field was taken
+        status: pending
+        suggested: null
+      Islem Tarihi:
+        target: date
+        confidence: 1.0
+        reason: header 'Islem Tarihi' ~ 'islem_tarihi' (1.00), type date fits date
+        status: auto
+        suggested: date

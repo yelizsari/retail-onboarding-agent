@@ -1,0 +1,1979 @@
+{
+ "summary": {
+  "uci_online_retail_ii": {
+   "runs": 5,
+   "columns": 53,
+   "auto_accepted": 43,
+   "auto_correct": 43,
+   "to_human": 10,
+   "suggestion_correct": 53,
+   "silent_errors": 0,
+   "auto_precision": 1.0,
+   "suggestion_acc": 1.0,
+   "human_share": 0.189
+  },
+  "kaggle_store_item_demand": {
+   "runs": 5,
+   "columns": 33,
+   "auto_accepted": 33,
+   "auto_correct": 33,
+   "to_human": 0,
+   "suggestion_correct": 33,
+   "silent_errors": 0,
+   "auto_precision": 1.0,
+   "suggestion_acc": 1.0,
+   "human_share": 0.0
+  },
+  "churn_simulator": {
+   "runs": 5,
+   "columns": 84,
+   "auto_accepted": 68,
+   "auto_correct": 68,
+   "to_human": 16,
+   "suggestion_correct": 84,
+   "silent_errors": 0,
+   "auto_precision": 1.0,
+   "suggestion_acc": 1.0,
+   "human_share": 0.19
+  },
+  "ALL": {
+   "runs": 15,
+   "columns": 170,
+   "auto_accepted": 144,
+   "auto_correct": 144,
+   "to_human": 26,
+   "suggestion_correct": 170,
+   "silent_errors": 0,
+   "auto_precision": 1.0,
+   "suggestion_acc": 1.0,
+   "human_share": 0.153
+  }
+ },
+ "runs": [
+  {
+   "dataset": "uci_online_retail_ii",
+   "seed": 0,
+   "info": {
+    "seed": 0,
+    "date_format": "%d/%m/%Y",
+    "comma_decimal": false,
+    "bool_code": [
+     "E",
+     "H"
+    ]
+   },
+   "seconds": 15.1,
+   "synonym_overlap": 0.273,
+   "columns": [
+    {
+     "column": "QTY",
+     "truth": "qty",
+     "suggested": "qty",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Country",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.65,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Product Code",
+     "truth": "sku",
+     "suggested": "sku",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "B\u00f6lge",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.7,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "CustomerID",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Price",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Invoice",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.8,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Notlar",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Item Desc",
+     "truth": "product_name",
+     "suggested": "product_name",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Fatura_No",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Islem Tarihi",
+     "truth": "date",
+     "suggested": "date",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    }
+   ],
+   "findings": [
+    "negative_values",
+    "date_gaps"
+   ]
+  },
+  {
+   "dataset": "uci_online_retail_ii",
+   "seed": 1,
+   "info": {
+    "seed": 1,
+    "date_format": "%d.%m.%Y",
+    "comma_decimal": true,
+    "bool_code": [
+     "Y",
+     "N"
+    ]
+   },
+   "seconds": 11.8,
+   "synonym_overlap": 0.091,
+   "columns": [
+    {
+     "column": "Item Desc",
+     "truth": "product_name",
+     "suggested": "product_name",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Adet_Top",
+     "truth": "qty",
+     "suggested": "qty",
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "CustomerID",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "PersonelID",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.8,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "B\u00f6lge",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.7,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Product Code",
+     "truth": "sku",
+     "suggested": "sku",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Price",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "SATIS_TRH",
+     "truth": "date",
+     "suggested": "date",
+     "confidence": 0.97,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "COUNTRY",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.65,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "INVOICE",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.75,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Kasiyer",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.75,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    }
+   ],
+   "findings": [
+    "negative_values",
+    "date_gaps"
+   ]
+  },
+  {
+   "dataset": "uci_online_retail_ii",
+   "seed": 2,
+   "info": {
+    "seed": 2,
+    "date_format": "%d.%m.%Y",
+    "comma_decimal": false,
+    "bool_code": [
+     "E",
+     "H"
+    ]
+   },
+   "seconds": 11.7,
+   "synonym_overlap": 0.273,
+   "columns": [
+    {
+     "column": "Notlar",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Kasiyer",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "sku_id",
+     "truth": "sku",
+     "suggested": "sku",
+     "confidence": 0.93,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "QTY",
+     "truth": "qty",
+     "suggested": "qty",
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "URUN_ADI",
+     "truth": "product_name",
+     "suggested": "product_name",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "CUSTOMER_ID",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "INVOICE",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.7,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "InvoiceDate",
+     "truth": "date",
+     "suggested": "date",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Country",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.65,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "PersonelID",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Price",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    }
+   ],
+   "findings": [
+    "negative_values",
+    "date_gaps"
+   ]
+  },
+  {
+   "dataset": "uci_online_retail_ii",
+   "seed": 3,
+   "info": {
+    "seed": 3,
+    "date_format": "%Y-%m-%d",
+    "comma_decimal": true,
+    "bool_code": [
+     "1",
+     "0"
+    ]
+   },
+   "seconds": 11.9,
+   "synonym_overlap": 0.2,
+   "columns": [
+    {
+     "column": "Customer ID",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Invoice",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "MALZEME_ACIKLAMA",
+     "truth": "product_name",
+     "suggested": "product_name",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Trx_Dt",
+     "truth": "date",
+     "suggested": "date",
+     "confidence": 0.97,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Product Code",
+     "truth": "sku",
+     "suggested": "sku",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "PRICE",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "qty_sold",
+     "truth": "qty",
+     "suggested": "qty",
+     "confidence": 0.93,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "PersonelID",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.8,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Fatura_No",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Country",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.6,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    }
+   ],
+   "findings": [
+    "negative_values",
+    "date_gaps"
+   ]
+  },
+  {
+   "dataset": "uci_online_retail_ii",
+   "seed": 4,
+   "info": {
+    "seed": 4,
+    "date_format": "%d.%m.%Y",
+    "comma_decimal": true,
+    "bool_code": [
+     "TRUE",
+     "FALSE"
+    ]
+   },
+   "seconds": 11.1,
+   "synonym_overlap": 0.4,
+   "columns": [
+    {
+     "column": "Notlar",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "qty_sold",
+     "truth": "qty",
+     "suggested": "qty",
+     "confidence": 0.92,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "export_ts",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.93,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Urun_Kodu",
+     "truth": "sku",
+     "suggested": "sku",
+     "confidence": 0.93,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "COUNTRY",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.6,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Invoice",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Customer Id",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Description",
+     "truth": "product_name",
+     "suggested": "product_name",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "TARIH",
+     "truth": "date",
+     "suggested": "date",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Price",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.8,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    }
+   ],
+   "findings": [
+    "negative_values",
+    "date_gaps"
+   ]
+  },
+  {
+   "dataset": "kaggle_store_item_demand",
+   "seed": 0,
+   "info": {
+    "seed": 0,
+    "date_format": "%d/%m/%Y",
+    "comma_decimal": false,
+    "bool_code": [
+     "E",
+     "H"
+    ]
+   },
+   "seconds": 6.2,
+   "synonym_overlap": 0.286,
+   "columns": [
+    {
+     "column": "KASA_NO",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "SLS_QTY",
+     "truth": "qty",
+     "suggested": "qty",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "InvoiceDate",
+     "truth": "date",
+     "suggested": "date",
+     "confidence": 0.97,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Product Code",
+     "truth": "sku",
+     "suggested": "sku",
+     "confidence": 0.93,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Notlar",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Kasiyer",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "loc_id",
+     "truth": "store_id",
+     "suggested": "store_id",
+     "confidence": 0.88,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    }
+   ],
+   "findings": []
+  },
+  {
+   "dataset": "kaggle_store_item_demand",
+   "seed": 1,
+   "info": {
+    "seed": 1,
+    "date_format": "%d.%m.%Y",
+    "comma_decimal": true,
+    "bool_code": [
+     "Y",
+     "N"
+    ]
+   },
+   "seconds": 6.0,
+   "synonym_overlap": 0.286,
+   "columns": [
+    {
+     "column": "SubeKod",
+     "truth": "store_id",
+     "suggested": "store_id",
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Fatura_No",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Product Code",
+     "truth": "sku",
+     "suggested": "sku",
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "export_ts",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "B\u00f6lge",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "TARIH",
+     "truth": "date",
+     "suggested": "date",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Adet_Top",
+     "truth": "qty",
+     "suggested": "qty",
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    }
+   ],
+   "findings": []
+  },
+  {
+   "dataset": "kaggle_store_item_demand",
+   "seed": 2,
+   "info": {
+    "seed": 2,
+    "date_format": "%d.%m.%Y",
+    "comma_decimal": false,
+    "bool_code": [
+     "E",
+     "H"
+    ]
+   },
+   "seconds": 6.2,
+   "synonym_overlap": 0.571,
+   "columns": [
+    {
+     "column": "export_ts",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.93,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Fatura_No",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Urun_Kodu",
+     "truth": "sku",
+     "suggested": "sku",
+     "confidence": 0.92,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "QTY",
+     "truth": "qty",
+     "suggested": "qty",
+     "confidence": 0.93,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Ma\u011faza No",
+     "truth": "store_id",
+     "suggested": "store_id",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Notlar",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "TARIH",
+     "truth": "date",
+     "suggested": "date",
+     "confidence": 0.96,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    }
+   ],
+   "findings": []
+  },
+  {
+   "dataset": "kaggle_store_item_demand",
+   "seed": 3,
+   "info": {
+    "seed": 3,
+    "date_format": "%Y-%m-%d",
+    "comma_decimal": true,
+    "bool_code": [
+     "1",
+     "0"
+    ]
+   },
+   "seconds": 5.7,
+   "synonym_overlap": 0.5,
+   "columns": [
+    {
+     "column": "Kasiyer",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "qty_sold",
+     "truth": "qty",
+     "suggested": "qty",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "InvoiceDate",
+     "truth": "date",
+     "suggested": "date",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "loc_id",
+     "truth": "store_id",
+     "suggested": "store_id",
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "export_ts",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Product Code",
+     "truth": "sku",
+     "suggested": "sku",
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    }
+   ],
+   "findings": []
+  },
+  {
+   "dataset": "kaggle_store_item_demand",
+   "seed": 4,
+   "info": {
+    "seed": 4,
+    "date_format": "%d.%m.%Y",
+    "comma_decimal": true,
+    "bool_code": [
+     "TRUE",
+     "FALSE"
+    ]
+   },
+   "seconds": 5.5,
+   "synonym_overlap": 0.333,
+   "columns": [
+    {
+     "column": "Kasiyer",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "qty_sold",
+     "truth": "qty",
+     "suggested": "qty",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Notlar",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "MGZ_KOD",
+     "truth": "store_id",
+     "suggested": "store_id",
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Islem Tarihi",
+     "truth": "date",
+     "suggested": "date",
+     "confidence": 0.97,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "ITEM_NO",
+     "truth": "sku",
+     "suggested": "sku",
+     "confidence": 0.88,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    }
+   ],
+   "findings": []
+  },
+  {
+   "dataset": "churn_simulator",
+   "seed": 0,
+   "info": {
+    "seed": 0,
+    "date_format": "%d/%m/%Y",
+    "comma_decimal": false,
+    "bool_code": [
+     "E",
+     "H"
+    ]
+   },
+   "seconds": 14.6,
+   "synonym_overlap": 0.25,
+   "columns": [
+    {
+     "column": "Order Id",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Reyon",
+     "truth": "category",
+     "suggested": "category",
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Iade",
+     "truth": "return_flag",
+     "suggested": "return_flag",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "CampaignDiscountRate",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.65,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Channel",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.7,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "B\u00f6lge",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "sales_dt",
+     "truth": "date",
+     "suggested": "date",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "NET_TUTAR",
+     "truth": "net_amount",
+     "suggested": "net_amount",
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "customer_id",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "TUTAR_BRUT",
+     "truth": "gross_amount",
+     "suggested": "gross_amount",
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Sat\u0131\u015f Adedi",
+     "truth": "qty",
+     "suggested": "qty",
+     "confidence": 0.92,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "SubeKod",
+     "truth": "store_id",
+     "suggested": "store_id",
+     "confidence": 0.72,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Card Discount Rate",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Returned Amount",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "KASA_NO",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "brand",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    }
+   ],
+   "findings": [
+    "date_gaps"
+   ]
+  },
+  {
+   "dataset": "churn_simulator",
+   "seed": 1,
+   "info": {
+    "seed": 1,
+    "date_format": "%d.%m.%Y",
+    "comma_decimal": true,
+    "bool_code": [
+     "Y",
+     "N"
+    ]
+   },
+   "seconds": 14.8,
+   "synonym_overlap": 0.235,
+   "columns": [
+    {
+     "column": "channel",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.7,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "brand",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Net Ciro",
+     "truth": "net_amount",
+     "suggested": "net_amount",
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "customer_id",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "CAMPAIGN_DISCOUNT_RATE",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.75,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Magaza",
+     "truth": "store_id",
+     "suggested": "store_id",
+     "confidence": 0.75,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "qty_sold",
+     "truth": "qty",
+     "suggested": "qty",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Fatura_No",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "CAT",
+     "truth": "category",
+     "suggested": "category",
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "RET",
+     "truth": "return_flag",
+     "suggested": "return_flag",
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Br\u00fct Ciro",
+     "truth": "gross_amount",
+     "suggested": "gross_amount",
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "PersonelID",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "RETURNED_AMOUNT",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.8,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "KASA_NO",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "ORDER_ID",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "card_discount_rate",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Islem Tarihi",
+     "truth": "date",
+     "suggested": "date",
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    }
+   ],
+   "findings": [
+    "date_gaps"
+   ]
+  },
+  {
+   "dataset": "churn_simulator",
+   "seed": 2,
+   "info": {
+    "seed": 2,
+    "date_format": "%d.%m.%Y",
+    "comma_decimal": false,
+    "bool_code": [
+     "E",
+     "H"
+    ]
+   },
+   "seconds": 14.2,
+   "synonym_overlap": 0.294,
+   "columns": [
+    {
+     "column": "Notlar",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Channel",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.75,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "SATIS_TRH",
+     "truth": "date",
+     "suggested": "date",
+     "confidence": 0.97,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Returned Amount",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "B\u00f6lge",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "KASA_NO",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Customer Id",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "CAMPAIGN_DISCOUNT_RATE",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.75,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "CardDiscountRate",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Brand",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "TUTAR_BRUT",
+     "truth": "gross_amount",
+     "suggested": "gross_amount",
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Iade_Mi",
+     "truth": "return_flag",
+     "suggested": "return_flag",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Mal Grubu",
+     "truth": "category",
+     "suggested": "category",
+     "confidence": 0.92,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Ma\u011faza No",
+     "truth": "store_id",
+     "suggested": "store_id",
+     "confidence": 0.75,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Sat\u0131\u015f Adedi",
+     "truth": "qty",
+     "suggested": "qty",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Net Ciro",
+     "truth": "net_amount",
+     "suggested": "net_amount",
+     "confidence": 0.92,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "ORDER_ID",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    }
+   ],
+   "findings": [
+    "date_gaps"
+   ]
+  },
+  {
+   "dataset": "churn_simulator",
+   "seed": 3,
+   "info": {
+    "seed": 3,
+    "date_format": "%Y-%m-%d",
+    "comma_decimal": true,
+    "bool_code": [
+     "1",
+     "0"
+    ]
+   },
+   "seconds": 13.3,
+   "synonym_overlap": 0.176,
+   "columns": [
+    {
+     "column": "Magaza",
+     "truth": "store_id",
+     "suggested": "store_id",
+     "confidence": 0.75,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "PersonelID",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "QTY",
+     "truth": "qty",
+     "suggested": "qty",
+     "confidence": 0.93,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Trx_Dt",
+     "truth": "date",
+     "suggested": "date",
+     "confidence": 0.8,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Fatura_No",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "TUTAR_BRUT",
+     "truth": "gross_amount",
+     "suggested": "gross_amount",
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Ana_Grup",
+     "truth": "category",
+     "suggested": "category",
+     "confidence": 0.88,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "export_ts",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "returned_amount",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "CampaignDiscountRate",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.7,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "BRAND",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "customer_id",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.92,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "CardDiscountRate",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Order Id",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "NetAmt",
+     "truth": "net_amount",
+     "suggested": "net_amount",
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Iade_Mi",
+     "truth": "return_flag",
+     "suggested": "return_flag",
+     "confidence": 0.93,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "CHANNEL",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.75,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    }
+   ],
+   "findings": [
+    "date_gaps"
+   ]
+  },
+  {
+   "dataset": "churn_simulator",
+   "seed": 4,
+   "info": {
+    "seed": 4,
+    "date_format": "%d.%m.%Y",
+    "comma_decimal": true,
+    "bool_code": [
+     "TRUE",
+     "FALSE"
+    ]
+   },
+   "seconds": 13.8,
+   "synonym_overlap": 0.353,
+   "columns": [
+    {
+     "column": "order_id",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Fatura_No",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "TARIH",
+     "truth": "date",
+     "suggested": "date",
+     "confidence": 0.97,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "QTY",
+     "truth": "qty",
+     "suggested": "qty",
+     "confidence": 0.95,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "KASA_NO",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.8,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "CampaignDiscountRate",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.7,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "IADE_FLAG",
+     "truth": "return_flag",
+     "suggested": "return_flag",
+     "confidence": 0.96,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "B\u00f6lge",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.9,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Net Sales",
+     "truth": "net_amount",
+     "suggested": "net_amount",
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "CustomerId",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.92,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "SubeKod",
+     "truth": "store_id",
+     "suggested": "store_id",
+     "confidence": 0.65,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Card Discount Rate",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "RETURNED_AMOUNT",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.8,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "CHANNEL",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.75,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    },
+    {
+     "column": "BRAND",
+     "truth": null,
+     "suggested": null,
+     "confidence": 0.85,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "Mal Grubu",
+     "truth": "category",
+     "suggested": "category",
+     "confidence": 0.92,
+     "status": "auto",
+     "auto_correct": true,
+     "suggestion_correct": true
+    },
+    {
+     "column": "SATIS_TUTARI",
+     "truth": "gross_amount",
+     "suggested": "gross_amount",
+     "confidence": 0.72,
+     "status": "pending",
+     "auto_correct": false,
+     "suggestion_correct": true
+    }
+   ],
+   "findings": [
+    "date_gaps"
+   ]
+  }
+ ],
+ "header_variants": {
+  "sku": [
+   "StockCode",
+   "ITEM_NO",
+   "Urun_Kodu",
+   "URUNKOD",
+   "Malz.Kodu",
+   "sku_id",
+   "ArtNr",
+   "Product Code"
+  ],
+  "product_name": [
+   "Description",
+   "URUN_ADI",
+   "\u00dcr\u00fcn Tan\u0131m\u0131",
+   "Item Desc",
+   "prod_name",
+   "MALZEME_ACIKLAMA"
+  ],
+  "category": [
+   "Kategori",
+   "CAT",
+   "Reyon",
+   "Ana_Grup",
+   "Mal Grubu",
+   "category_lvl1",
+   "Dept"
+  ],
+  "store_id": [
+   "Store",
+   "MGZ_KOD",
+   "Ma\u011faza No",
+   "SubeKod",
+   "loc_id",
+   "StoreNbr",
+   "Magaza"
+  ],
+  "store_name": [
+   "MAGAZA_ADI",
+   "Store Name",
+   "\u015eube Ad\u0131",
+   "loc_name"
+  ],
+  "date": [
+   "TARIH",
+   "Tarih",
+   "InvoiceDate",
+   "Islem Tarihi",
+   "Trx_Dt",
+   "SATIS_TRH",
+   "sales_dt"
+  ],
+  "qty": [
+   "ADET",
+   "qty_sold",
+   "Miktar",
+   "Sat\u0131\u015f Adedi",
+   "QTY",
+   "Units",
+   "SLS_QTY",
+   "Adet_Top"
+  ],
+  "gross_amount": [
+   "SATIS_TUTARI",
+   "BrutTutar",
+   "Gross Sales",
+   "Br\u00fct Ciro",
+   "TUTAR_BRUT",
+   "GrossAmt"
+  ],
+  "net_amount": [
+   "NetTutar",
+   "NET_TUTAR",
+   "Net Sales",
+   "Net Ciro",
+   "TUTAR_NET_TL",
+   "NetAmt"
+  ],
+  "unit_cost": [
+   "Maliyet",
+   "BIRIM_MALIYET",
+   "UnitCost",
+   "COGS_unit",
+   "Alis_Fiyat"
+  ],
+  "promo_flag": [
+   "Kampanya",
+   "PROMO",
+   "Kmp_Flag",
+   "is_promo",
+   "IndirimliMi"
+  ],
+  "return_flag": [
+   "Iade",
+   "IADE_FLAG",
+   "is_return",
+   "Iade_Mi",
+   "RET"
+  ]
+ }
+}

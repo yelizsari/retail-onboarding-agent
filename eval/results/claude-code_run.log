@@ -1,0 +1,25 @@
+uci_online_retail_ii       seed 0: 9/9 auto correct, 2 to human, 11 cols (15.1s)
+uci_online_retail_ii       seed 1: 7/7 auto correct, 4 to human, 11 cols (11.8s)
+uci_online_retail_ii       seed 2: 9/9 auto correct, 2 to human, 11 cols (11.7s)
+uci_online_retail_ii       seed 3: 9/9 auto correct, 1 to human, 10 cols (11.9s)
+uci_online_retail_ii       seed 4: 9/9 auto correct, 1 to human, 10 cols (11.1s)
+kaggle_store_item_demand   seed 0: 7/7 auto correct, 0 to human, 7 cols (6.2s)
+kaggle_store_item_demand   seed 1: 7/7 auto correct, 0 to human, 7 cols (6.0s)
+kaggle_store_item_demand   seed 2: 7/7 auto correct, 0 to human, 7 cols (6.2s)
+kaggle_store_item_demand   seed 3: 6/6 auto correct, 0 to human, 6 cols (5.7s)
+kaggle_store_item_demand   seed 4: 6/6 auto correct, 0 to human, 6 cols (5.5s)
+churn_simulator            seed 0: 13/13 auto correct, 3 to human, 16 cols (14.6s)
+churn_simulator            seed 1: 14/14 auto correct, 3 to human, 17 cols (14.8s)
+churn_simulator            seed 2: 14/14 auto correct, 3 to human, 17 cols (14.2s)
+churn_simulator            seed 3: 14/14 auto correct, 3 to human, 17 cols (13.3s)
+churn_simulator            seed 4: 13/13 auto correct, 4 to human, 17 cols (13.8s)
+
+Backend `claude-code`, threshold 0.8
+
+| Dataset | Runs | Columns | Auto-accepted | Auto correct | Silent errors | To human | Top suggestion correct |
+|---|---|---|---|---|---|---|---|
+| uci_online_retail_ii | 5 | 53 | 43 | 43 (100.0%) | 0 | 10 (18.9%) | 53 (100.0%) |
+| kaggle_store_item_demand | 5 | 33 | 33 | 33 (100.0%) | 0 | 0 (0.0%) | 33 (100.0%) |
+| churn_simulator | 5 | 84 | 68 | 68 (100.0%) | 0 | 16 (19.0%) | 84 (100.0%) |
+| ALL | 15 | 170 | 144 | 144 (100.0%) | 0 | 26 (15.3%) | 170 (100.0%) |
+

@@ -1,0 +1,10 @@
+TARIH;Mgz Kodu;Magaza Adi;URUN_KODU;Urun Tanimi;Reyon;ADET;SATIS_TUTARI;NetTutar;Kampanya;Iade;Kasiyer
+01.03.2024;001;Kadikoy;000123;Siyah Tisort;Giyim;2;199,90;179,90;E;H;K17
+01.03.2024;001;Kadikoy;000124;Beyaz Gomlek;Giyim;1;349,00;349,00;H;H;K17
+01.03.2024;002;Besiktas;000123;Siyah Tisort;Giyim;3;299,85;269,85;E;H;K03
+02.03.2024;002;Besiktas;000125;Kot Pantolon;Giyim;1;899,00;999,00;H;H;K03
+02.03.2024;001;Kadikoy;000126;Deri Cuzdan;Aksesuar;-1;-450,00;-450,00;H;E;K17
+02.03.2024;001;Kadikoy;000126;Deri Cuzdan;Aksesuar;-1;-450,00;-450,00;H;E;K17
+04.03.2024;003;Moda;000127;Kemer;Aksesuar;2;1.250,00;1.100,00;E;H;K21
+04.03.2024;999;Bilinmeyen;000128;Sapka;Aksesuar;1;150,00;150,00;H;H;K21
+05.03.2031;003;Moda;000123;Siyah Tisort;Giyim;1;99,95;99,95;H;H;K21
