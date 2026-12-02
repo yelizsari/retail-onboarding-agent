@@ -130,7 +130,7 @@ def render_markdown(
                 "Decision": "auto: no field"
                 if d.status == "auto" and d.target is None
                 else _DECISION_LABEL[d.status],
-                "Human approved": "yes" if d.status in {"approved", "overridden"} else "no",
+                "Reviewed by human": "yes" if d.human else "no",
                 "Type": cols.get(c, {}).get("inferred_type", "?"),
                 "Reason": d.reason,
             }

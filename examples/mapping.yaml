@@ -4,7 +4,7 @@ layouts:
   d5f29d56c9ab:
     source: uci_retail_export.csv
     threshold: 0.8
-    updated: '2026-12-02T19:44:49+00:00'
+    updated: '2026-12-02T22:23:24+00:00'
     columns:
       QTY:
         target: qty

@@ -33,7 +33,10 @@ def test_chat_review_flow(fixture_path, tmp_path):
     rep = _call("generate_report", {
         "path": str(fixture_path), "mapping_path": m, "out_dir": str(tmp_path / "out"),
     })  # fmt: skip
-    assert "approved by reviewer" in rep["markdown"]
+    md = rep["markdown"]
+    row = next(line for line in md.splitlines() if line.startswith("| `Urun Tanimi`"))
+    assert "approved by reviewer | yes |" in row
+    assert "reused" not in md  # decided in this chat, not loaded from an earlier run
 
 
 def test_save_decisions_rejects_invented_field(fixture_path, tmp_path):

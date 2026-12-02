@@ -168,7 +168,10 @@ def generate_report(
     out = (
         Path(out_dir).expanduser() if out_dir else Path(path).expanduser().resolve().parent / "out"
     )
-    outputs = write_outputs(canonical, final, profile, report, out, backend="saved mapping")
+    # The mapping was proposed and reviewed in this chat via the tools above, so the
+    # report should not call it "reused".
+    final.reused = False
+    outputs = write_outputs(canonical, final, profile, report, out, backend="mapping.yaml")
     return {
         "parquet": str(outputs["parquet"].resolve()),
         "report": str(outputs["report"].resolve()),

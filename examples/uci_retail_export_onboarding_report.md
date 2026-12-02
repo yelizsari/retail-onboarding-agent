@@ -1,6 +1,6 @@
 # Onboarding report: `uci_retail_export.csv`
 
-Generated 2026-12-02 22:44 · mapper `heuristic` · confidence threshold 0.8 · layout `d5f29d56c9ab`
+Generated 2026-12-03 01:23 · mapper `heuristic` · confidence threshold 0.8 · layout `d5f29d56c9ab`
 
 ## Summary
 
@@ -11,7 +11,7 @@ Generated 2026-12-02 22:44 · mapper `heuristic` · confidence threshold 0.8 · 
 
 ## Column mapping
 
-| Raw column | Canonical field | Score | Decision | Human approved | Type | Reason |
+| Raw column | Canonical field | Score | Decision | Reviewed by human | Type | Reason |
 |---|---|---|---|---|---|---|
 | `QTY` | `qty` | 1.00 | auto-accepted | no | integer | header 'QTY' ~ 'qty' (1.00), type integer fits number |
 | `Country` | - | 1.00 | auto: no field | no | string | no canonical field matches header and type |

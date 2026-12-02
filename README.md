@@ -322,8 +322,23 @@ Edit Config), then restart the app:
 }
 ```
 
-Then ask: *"Onboard ~/Downloads/acme_sales.csv"*. Claude profiles the file, asks you
-about the uncertain columns, and writes the report.
+Then ask: *"Use the retail-onboarding tools to onboard ~/Downloads/acme_sales.csv"*.
+Claude profiles the file, asks you about the uncertain columns, and writes the report.
+
+![Claude Desktop calling the MCP tools on examples/uci_retail_export.csv](docs/claude_desktop_demo.gif)
+
+A real run in Claude Desktop on [`examples/uci_retail_export.csv`](examples/uci_retail_export.csv),
+at 2.5x speed:
+
+- The heuristic mapper was unsure about three columns: `CustomerID` (suggested `store_id`),
+  `Price` (suggested `unit_cost`, but the file holds selling prices) and `Fatura_No`.
+- Claude asked about each one; all three were left unmapped.
+- The quality check found 0 errors and 2 warnings (negative quantities, two
+  missing Saturdays). It also flagged that the required `store_id` field was missing.
+
+In the same run Claude pointed out that the report marked the reviewer's rejections
+as "Human approved: no", and that the header said "mapping reused". Both labels were
+fixed after this recording.
 
 [`SKILL.md`](SKILL.md) describes the same workflow as a reusable skill: when to use
 it, the steps, and the commands.
