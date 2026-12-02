@@ -91,7 +91,8 @@ def render_markdown(
     schema = schema or default_schema()
     cols = {c["name"]: c for c in profile["columns"]}
     decisions = final.columns
-    n_auto = sum(d.status == "auto" for d in decisions.values())
+    auto = [d for d in decisions.values() if d.status == "auto"]
+    n_auto_mapped = sum(d.target is not None for d in auto)
     n_human = sum(d.human for d in decisions.values())
     n_pending = len(final.pending())
     mapped = set(final.applied().values())
@@ -110,7 +111,8 @@ def render_markdown(
         "",
         f"- **{profile['n_rows']:,}** rows, **{profile['n_columns']}** raw columns",
         f"- **{len(mapped)}** of {len(schema.fields)} canonical fields mapped "
-        f"({n_auto} columns auto-accepted, {n_human} decided by a reviewer, "
+        f"({n_auto_mapped} columns mapped automatically, {len(auto) - n_auto_mapped} "
+        f"left unmapped automatically, {n_human} decided by a reviewer, "
         f"**{n_pending} still pending**)",
         "- Missing required fields: "
         + (", ".join(f"`{f}`" for f in missing_req) if missing_req else "none"),

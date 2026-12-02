@@ -36,6 +36,8 @@ def test_chat_review_flow(fixture_path, tmp_path):
     md = rep["markdown"]
     row = next(line for line in md.splitlines() if line.startswith("| `Urun Tanimi`"))
     assert "approved by reviewer | yes |" in row
+    # auto-accepted "no field" columns are not counted as mapped
+    assert "left unmapped automatically" in md
     assert "reused" not in md  # decided in this chat, not loaded from an earlier run
 
 

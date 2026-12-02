@@ -1,11 +1,11 @@
 # Onboarding report: `uci_retail_export.csv`
 
-Generated 2026-12-03 01:23 · mapper `heuristic` · confidence threshold 0.8 · layout `d5f29d56c9ab`
+Generated 2026-12-03 01:28 · mapper `heuristic` · confidence threshold 0.8 · layout `d5f29d56c9ab`
 
 ## Summary
 
 - **1,000** rows, **11** raw columns
-- **4** of 12 canonical fields mapped (8 columns auto-accepted, 0 decided by a reviewer, **3 still pending**)
+- **4** of 12 canonical fields mapped (4 columns mapped automatically, 4 left unmapped automatically, 0 decided by a reviewer, **3 still pending**)
 - Missing required fields: `store_id`
 - Data quality: **0 error(s)**, 2 warning(s)
 
