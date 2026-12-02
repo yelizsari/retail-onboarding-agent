@@ -57,11 +57,12 @@ def propose_mapping(
     """Propose raw column -> canonical field mappings and save them to mapping.yaml.
     Mappings at or above `threshold` are accepted; the rest are returned in
     `needs_review` and must be decided by the user (see save_decisions).
-    backend: heuristic (no API key) | claude-code | anthropic."""
+    backend: heuristic (no API key) | claude-code | anthropic | hybrid-claude-code |
+    hybrid-anthropic."""
     _, profile = _load(path)
     proposal = None
     if load_mapping(profile["signature"], Path(mapping_path)) is None:
-        proposal = _propose(profile, backend=backend)
+        proposal = _propose(profile, backend=backend, threshold=threshold)
     final = review(proposal, profile, mapping_path, threshold, auto_yes=True, say=lambda s: None)
     cols = {c["name"]: c for c in profile["columns"]}
     return {

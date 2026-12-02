@@ -82,6 +82,8 @@ def evaluate_one(name, clean, seed, backend, threshold, workdir: Path) -> dict:
         "synonym_overlap": round(synonym_overlap(list(truth)), 3),
         "columns": cols,
         "findings": [f.rule for f in res.quality.findings],
+        "model": res.proposal.model if res.proposal else None,
+        "llm_calls": res.proposal.llm_calls if res.proposal else 0,
     }
 
 
@@ -96,6 +98,8 @@ def summarise(runs: list[dict]) -> dict:
         "to_human": sum(c["status"] == "pending" for c in cols),
         "suggestion_correct": sum(c["suggestion_correct"] for c in cols),
         "silent_errors": sum(not c["auto_correct"] for c in auto),
+        "llm_calls": sum(r.get("llm_calls", 0) for r in runs),
+        "models": sorted({r["model"] for r in runs if r.get("model")}),
     }
     out["auto_precision"] = round(out["auto_correct"] / max(out["auto_accepted"], 1), 3)
     out["suggestion_acc"] = round(out["suggestion_correct"] / max(out["columns"], 1), 3)
@@ -105,7 +109,9 @@ def summarise(runs: list[dict]) -> dict:
 
 def markdown_table(summary: dict, backend: str, threshold: float) -> str:
     head = (
-        f"Backend `{backend}`, threshold {threshold}\n\n"
+        f"Backend `{backend}`, threshold {threshold}"
+        + (f", model `{', '.join(summary['ALL']['models'])}`" if summary["ALL"]["models"] else "")
+        + f", {summary['ALL']['llm_calls']} LLM calls\n\n"
         "| Dataset | Runs | Columns | Auto-accepted | Auto correct | Silent errors | "
         "To human | Top suggestion correct |\n|---|---|---|---|---|---|---|---|\n"
     )

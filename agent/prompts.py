@@ -62,14 +62,23 @@ def _profile_for_prompt(profile: dict[str, Any]) -> list[dict[str, Any]]:
     return [{k: c.get(k) for k in keep} for c in profile["columns"]]
 
 
-def mapping_user_message(profile: dict[str, Any], schema: CanonicalSchema) -> str:
-    return (
+def mapping_user_message(
+    profile: dict[str, Any], schema: CanonicalSchema, taken: dict[str, str] | None = None
+) -> str:
+    msg = (
         "Canonical schema:\n"
         + json.dumps(_schema_for_prompt(schema), ensure_ascii=False, indent=1)
         + f"\n\nRaw file profile ({profile['n_rows']} rows):\n"
         + json.dumps(_profile_for_prompt(profile), ensure_ascii=False, indent=1, default=str)
-        + "\n\nReturn the JSON mapping for every raw column."
     )
+    if taken:
+        msg += (
+            "\n\nThese canonical fields are already mapped from other columns of the same "
+            "file and are NOT available: "
+            + json.dumps(taken, ensure_ascii=False)
+            + ". Only the columns listed above need a decision."
+        )
+    return msg + "\n\nReturn the JSON mapping for every raw column listed above."
 
 
 def retry_message(error: str) -> str:

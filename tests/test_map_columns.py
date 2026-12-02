@@ -63,3 +63,37 @@ def test_llm_fails_after_one_retry(profile):
 def test_llm_rejects_malformed_answers(profile, reply):
     with pytest.raises(MappingError):
         LLMMapper(FakeClient([reply, reply])).propose(profile)
+
+
+def test_hybrid_asks_llm_only_about_unsure_columns(profile):
+    from agent.map_columns import HybridMapper
+
+    # heuristic is unsure only about 'Urun Tanimi' (0.61) on the fixture
+    reply = json.dumps(
+        {"mappings": [{"raw_column": "Urun Tanimi", "target": "product_name",
+                       "confidence": 0.95, "reason": "product description"}]}
+    )  # fmt: skip
+    client = FakeClient([reply])
+    proposal = HybridMapper(LLMMapper(client), threshold=0.8).propose(profile)
+    assert {m.raw_column: m.target for m in proposal.mappings} == TRUTH
+    assert proposal.llm_calls == 1
+    sent = client.calls[0][0]["content"]
+    assert '"Urun Tanimi"' in sent and '"name": "ADET"' not in sent
+    assert "NOT available" in sent and '"qty": "ADET"' in sent
+
+
+def test_hybrid_rejects_llm_reusing_taken_field(profile):
+    from agent.map_columns import HybridMapper
+
+    bad = json.dumps({"mappings": [{"raw_column": "Urun Tanimi", "target": "sku",
+                                    "confidence": 0.9, "reason": "x"}]})  # fmt: skip
+    with pytest.raises(MappingError, match="not in canonical schema"):
+        HybridMapper(LLMMapper(FakeClient([bad, bad]))).propose(profile)
+
+
+def test_hybrid_skips_llm_when_heuristic_is_sure(profile):
+    from agent.map_columns import HybridMapper
+
+    client = FakeClient([])
+    proposal = HybridMapper(LLMMapper(client), threshold=0.6).propose(profile)
+    assert client.calls == [] and proposal.llm_calls == 0

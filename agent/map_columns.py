@@ -50,6 +50,8 @@ class ColumnMapping(BaseModel):
 class MappingProposal(BaseModel):
     mappings: list[ColumnMapping]
     backend: str = "unknown"
+    model: str | None = None  # model that actually served the LLM call(s), if any
+    llm_calls: int = 0
 
     @model_validator(mode="after")
     def _check(self, info: ValidationInfo) -> MappingProposal:
@@ -62,7 +64,7 @@ class MappingProposal(BaseModel):
             ]
             if bad:
                 raise ValueError(
-                    f"targets not in canonical schema: {bad}; allowed: {sorted(fields)}"
+                    f"targets not in canonical schema or already taken: {bad}; allowed: {sorted(fields)}"
                 )
         targets = [m.target for m in self.mappings if m.target is not None]
         dupes = sorted({t for t in targets if targets.count(t) > 1})
@@ -84,13 +86,17 @@ class MappingProposal(BaseModel):
 
 
 def validate_proposal(
-    data: Any, columns: list[str], schema: CanonicalSchema, backend: str
+    data: Any,
+    columns: list[str],
+    schema: CanonicalSchema,
+    backend: str,
+    fields: set[str] | None = None,
 ) -> MappingProposal:
+    """Validate against the schema (or a subset of its fields, for partial proposals)."""
     if isinstance(data, dict):
         data = {**data, "backend": backend}
-    return MappingProposal.model_validate(
-        data, context={"fields": set(schema.field_names), "columns": columns}
-    )
+    allowed = set(schema.field_names) if fields is None else fields
+    return MappingProposal.model_validate(data, context={"fields": allowed, "columns": columns})
 
 
 class Mapper(Protocol):
@@ -255,6 +261,7 @@ class AnthropicClient:
         import anthropic
 
         self.model = model
+        self.served_model: str | None = None
         self.client = client or anthropic.Anthropic()
 
     def complete(self, system: str, messages: list[dict[str, str]]) -> str:
@@ -269,6 +276,7 @@ class AnthropicClient:
         )
         if resp.stop_reason == "refusal":
             raise MappingError("model refused the mapping request")
+        self.served_model = resp.model
         return "".join(b.text for b in resp.content if b.type == "text")
 
 
@@ -277,8 +285,9 @@ class ClaudeCodeClient:
 
     name = "claude-code"
 
-    def __init__(self, model: str | None = None, timeout: int = 300, binary: str = "claude"):
+    def __init__(self, model: str = DEFAULT_MODEL, timeout: int = 300, binary: str = "claude"):
         self.model, self.timeout, self.binary = model, timeout, binary
+        self.served_model: str | None = None
 
     def complete(self, system: str, messages: list[dict[str, str]]) -> str:
         if shutil.which(self.binary) is None:
@@ -295,9 +304,8 @@ class ClaudeCodeClient:
             "--tools", "",
             "--setting-sources", "",
             "--no-session-persistence",
+            "--model", self.model,
         ]  # fmt: skip
-        if self.model:
-            cmd += ["--model", self.model]
         env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
         with tempfile.TemporaryDirectory() as cwd:  # no project CLAUDE.md leaks in
             out = subprocess.run(
@@ -311,6 +319,10 @@ class ClaudeCodeClient:
             ) from None
         if payload.get("is_error"):
             raise MappingError(f"claude CLI error: {payload.get('result')}")
+        # the CLI may also report small housekeeping calls on another model; record the
+        # requested model when it was used, otherwise everything the CLI reported
+        used = list(payload.get("modelUsage") or {})
+        self.served_model = self.model if self.model in used else (",".join(used) or self.model)
         return payload["result"]
 
 
@@ -331,20 +343,35 @@ class LLMMapper:
         self.name = client.name
 
     def propose(
-        self, profile: dict[str, Any], schema: CanonicalSchema | None = None
+        self,
+        profile: dict[str, Any],
+        schema: CanonicalSchema | None = None,
+        taken: dict[str, str] | None = None,
     ) -> MappingProposal:
+        """Map every column in `profile`. `taken` ({field: raw column}) lists fields that
+        are already decided elsewhere and must not be used again."""
         schema = schema or default_schema()
+        taken = taken or {}
         columns = [c["name"] for c in profile["columns"]]
-        messages = [{"role": "user", "content": prompts.mapping_user_message(profile, schema)}]
+        fields = set(schema.field_names) - set(taken)
+        messages = [
+            {"role": "user", "content": prompts.mapping_user_message(profile, schema, taken)}
+        ]
         last_error = ""
-        for _ in range(self.max_attempts):
+        for attempt in range(1, self.max_attempts + 1):
             text = self.client.complete(prompts.MAPPING_SYSTEM, messages)
             try:
-                return validate_proposal(_extract_json(text), columns, schema, self.name)
+                proposal = validate_proposal(
+                    _extract_json(text), columns, schema, self.name, fields
+                )
             except ValidationError as e:
                 last_error = "; ".join(err["msg"] for err in e.errors())
             except ValueError as e:  # malformed / missing JSON
                 last_error = str(e)
+            else:
+                proposal.llm_calls = attempt
+                proposal.model = getattr(self.client, "served_model", None)
+                return proposal
             messages += [
                 {"role": "assistant", "content": text},
                 {"role": "user", "content": prompts.retry_message(last_error)},
@@ -352,17 +379,60 @@ class LLMMapper:
         raise MappingError(f"invalid mapping after {self.max_attempts} attempts: {last_error}")
 
 
-def get_mapper(backend: str = "heuristic", model: str | None = None) -> Mapper:
+class HybridMapper:
+    """Heuristic first; the LLM sees only the columns the heuristic is unsure about.
+
+    Confident heuristic mappings (>= threshold) are kept as they are and their fields
+    are marked as taken, so the LLM cannot reuse them. If the heuristic is confident
+    about every column, no LLM call is made at all.
+    """
+
+    def __init__(self, llm: LLMMapper, threshold: float = 0.8):
+        self.llm, self.threshold = llm, threshold
+        self.name = f"hybrid({llm.name})"
+
+    def propose(
+        self, profile: dict[str, Any], schema: CanonicalSchema | None = None
+    ) -> MappingProposal:
+        schema = schema or default_schema()
+        base = HeuristicMapper().propose(profile, schema)
+        sure = {m.raw_column: m for m in base.mappings if m.confidence >= self.threshold}
+        unsure = [c for c in profile["columns"] if c["name"] not in sure]
+        if not unsure:
+            return base.model_copy(update={"backend": self.name})
+        taken = {m.target: m.raw_column for m in sure.values() if m.target}
+        sub = self.llm.propose({**profile, "columns": unsure}, schema, taken)
+        from_llm = sub.by_column()
+        merged = [sure.get(c["name"]) or from_llm[c["name"]] for c in profile["columns"]]
+        return validate_proposal(
+            {"mappings": [m.model_dump() for m in merged]},
+            [c["name"] for c in profile["columns"]],
+            schema,
+            self.name,
+        ).model_copy(update={"model": sub.model, "llm_calls": sub.llm_calls})
+
+
+BACKENDS = ("heuristic", "claude-code", "anthropic", "hybrid-claude-code", "hybrid-anthropic")
+
+
+def get_mapper(
+    backend: str = "heuristic", model: str | None = None, threshold: float = 0.8
+) -> Mapper:
     if backend == "heuristic":
         return HeuristicMapper()
+    if backend.startswith("hybrid-"):
+        return HybridMapper(get_mapper(backend.removeprefix("hybrid-"), model), threshold)
     if backend == "claude-code":
-        return LLMMapper(ClaudeCodeClient(model=model))
+        return LLMMapper(ClaudeCodeClient(model=model or DEFAULT_MODEL))
     if backend == "anthropic":
         return LLMMapper(AnthropicClient(model=model or DEFAULT_MODEL))
-    raise ValueError(f"unknown backend {backend!r}; use heuristic, claude-code or anthropic")
+    raise ValueError(f"unknown backend {backend!r}; use one of {', '.join(BACKENDS)}")
 
 
 def propose_mapping(
-    profile: dict[str, Any], backend: str = "heuristic", model: str | None = None
+    profile: dict[str, Any],
+    backend: str = "heuristic",
+    model: str | None = None,
+    threshold: float = 0.8,
 ) -> MappingProposal:
-    return get_mapper(backend, model).propose(profile, default_schema())
+    return get_mapper(backend, model, threshold).propose(profile, default_schema())

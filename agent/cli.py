@@ -11,6 +11,7 @@ import json
 import sys
 from datetime import date
 
+from agent.map_columns import BACKENDS
 from agent.pipeline import run
 from agent.profile import profile_file
 from agent.review import DEFAULT_THRESHOLD
@@ -31,8 +32,9 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument(
         "--backend",
         default="heuristic",
-        choices=["heuristic", "claude-code", "anthropic"],
-        help="who proposes the mapping (default: heuristic, needs no API key)",
+        choices=BACKENDS,
+        help="who proposes the mapping (default: heuristic, needs no API key); "
+        "hybrid-* asks the LLM only about columns the heuristic is unsure of",
     )
     r.add_argument("--model", default=None, help="model id for LLM backends")
     r.add_argument("--threshold", type=float, default=DEFAULT_THRESHOLD)

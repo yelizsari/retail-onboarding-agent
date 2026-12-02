@@ -83,7 +83,7 @@ def run(
     proposal = None
     if load_mapping(profile["signature"], Path(mapping_path)) is None:
         say(f"Proposing mapping with the '{backend}' mapper...")
-        proposal = propose_mapping(profile, backend=backend, model=model)
+        proposal = propose_mapping(profile, backend=backend, model=model, threshold=threshold)
     final = review(
         proposal,
         profile,
@@ -97,7 +97,8 @@ def run(
     canonical, quality = validate_dataset(
         raw, final, profile, load_store_ids(stores_path), date_min, date_max
     )
-    outputs = write_outputs(canonical, final, profile, quality, out_dir, backend)
+    label = f"{backend} ({proposal.model})" if proposal and proposal.model else backend
+    outputs = write_outputs(canonical, final, profile, quality, out_dir, label)
     say(
         f"{len(final.applied())} columns mapped, {len(final.pending())} pending, "
         f"{len(quality.findings)} quality findings."
